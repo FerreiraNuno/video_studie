@@ -20,28 +20,39 @@ name: Supabase daily
 
 on:
   schedule:
-    - cron: '17 3 * * *'   # 03:17 UTC every day
+    - cron: '17 3 * * *'      # 03:17 UTC every day: keep-alive + backup
+    - cron: '47 7-23/4 * * *' # 4 more times a day: keep-alive only
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # One read a day (plus the backup's reads) was not enough: Supabase paused
+  # the project on 2026-11-06 although every daily run had been green. It
+  # wants "a few user requests to the database each day", so read several
+  # times a day, a handful of requests each time.
   keep-alive:
     runs-on: ubuntu-22.04
     steps:
-      - name: Read one row from study_v2.progress
+      - name: Read from study_v2 a few times
         env:
           SUPABASE_URL: ${{ secrets.VITE_API_BACKEND_URL }}
           SUPABASE_KEY: ${{ secrets.VITE_API_BACKEND_KEY }}
         run: |
-          status=$(curl -s -o /dev/null -w '%{http_code}' \
-            "$SUPABASE_URL/rest/v1/progress?select=participant_number&limit=1" \
-            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" -H "Accept-Profile: study_v2")
-          echo "HTTP $status"
-          test "$status" = "200"
+          for table in progress trial_plans progress trial_plans progress; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+              "$SUPABASE_URL/rest/v1/$table?select=participant_number&limit=1" \
+              -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" -H "Accept-Profile: study_v2") || true
+            echo "$table: HTTP $status"
+            # 000 = host not found: the project is paused. Restore it in the
+            # Supabase dashboard (possible for 90 days after the pause).
+            test "$status" = "200"
+            sleep 2
+          done
 
   backup:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
