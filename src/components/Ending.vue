@@ -49,8 +49,8 @@ const completed = computed(() => (progressStore.phase ?? 0) >= PHASE.completed)
         <br>
         Unter folgendem Link stehen Ihnen weitere Informationen zu Studienzwecken bereit:
         <br>
-        <a href="https://next.hessenbox.de/index.php/s/n2FqnTyNT9g48LN" target="_blank" rel="noopener noreferrer">
-          https://next.hessenbox.de/index.php/s/n2FqnTyNT9g48LN
+        <a href="https://next.hessenbox.de/index.php/s/BBif3SX5tkZHrHe" target="_blank" rel="noopener noreferrer">
+          https://next.hessenbox.de/index.php/s/BBif3SX5tkZHrHe
         </a>
       </p>
 

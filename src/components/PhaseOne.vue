@@ -174,7 +174,7 @@ async function saveQuestionnaire () {
         <p>Sollten Sie Fragen haben, wenden Sie sich gerne an die Studienmitarbeiter*innen per Mail unter <a
             href="mailto:schmerzbeurteilung@psychol.uni-giessen.de">schmerzbeurteilung@psychol.uni-giessen.de</a></p>
         <p>Unter folgendem Link stehen Ihnen weitere Informationen zum Datenschutz zum Download bereit:<br>
-          <a href="https://next.hessenbox.de/index.php/s/HWB9tw4qnb3TsKn" target="_blank">Datenschutzinformationen</a>
+          <a href="https://next.hessenbox.de/index.php/s/JJJTKXcTmXoM3MF" target="_blank">Datenschutzinformationen</a>
         </p>
       </div>
       <div class="consent-options">
